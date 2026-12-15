@@ -179,16 +179,6 @@ async function getQrCodesForEvent(event_id: string, edit_code: string) {
   }
 }
 
-/*
- * manually get authToken in dev and paste it in here.
- * Evertime the server restarts a new one is requested violating poap terms.
- * ! curl --location --request POST 'https://poapauth.auth0.com/oauth/token' --header 'Content-Type: application/json' --data '{ "audience": "cryptovoxels", "grant_type": "client_credentials", "client_id": "L0y10jmXBBKsCCsp5pvbtwFFDL8QtaXJ", "client_secret": "Z3bo5gsb0LQ0grmF48r58WbwUQ-Yw3rc3CaaozjNJl3Sc0bbVe0MtfVCmy4_tR1F" }'
- */
-if (process.env.NODE_ENV != 'production') {
-  authToken =
-    'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik5qQTNOalpGUWpkRE9ESTNRa0V3UlVSRE9VVkVNRVUxT1VVd1JrSTNNRGs1TlRORVFqUTNSUSJ9.eyJpc3MiOiJodHRwczovL3BvYXBhdXRoLmF1dGgwLmNvbS8iLCJzdWIiOiJMMHkxMGptWEJCS3NDQ3NwNXB2YnR3RkZETDhRdGFYSkBjbGllbnRzIiwiYXVkIjoiY3J5cHRvdm94ZWxzIiwiaWF0IjoxNjUxNTIyOTA5LCJleHAiOjE2NTE2MDkzMDksImF6cCI6IkwweTEwam1YQkJLc0NDc3A1cHZidHdGRkRMOFF0YVhKIiwic2NvcGUiOiJtaW50IiwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwicGVybWlzc2lvbnMiOlsibWludCJdfQ.14J6taKbqAzehKhyAxQdNQKEvh9m2ODs3uU2zGX0rtR7IAxg8hDPgxHBCKJh8rVgOp27r-nVHAyCrh3XbCGY4t5jc8sMiglyf9gAK4Rz5u8nXwtYl2LINhsML1yHWOVWtFFMHiKmWsTKLj_S_7fg_paYcw39ereDgrWIvSH4fsUJaen72Su0u97ZwUgtbyfFcFzn_znNo2TPy8DyWghhzBxzFdcPv_b0GqRIG77jodCJbLlow7HtKRBDjJYAaJ60sWtOK_WGEK04fw2A7vqWhBAt45EpUyM83rEt_iTpxfak6JzSdYI46kKXWJih7elqzMm_WGA0dmyI7cWC7BA_UQ'
-  token_expiry_timestamp = Date.now() + 865000 // arbitrary
-}
 async function updateAuthToken() {
   if (
     authToken == null ||
